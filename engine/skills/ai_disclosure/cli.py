@@ -96,7 +96,11 @@ Examples:
         print(f"Error: Disclosures not found: {disclosures_path}", file=sys.stderr)
         sys.exit(2)
 
-    disclosures = json.loads(disclosures_path.read_text(encoding="utf-8"))
+    try:
+        disclosures = json.loads(disclosures_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        print(f"Error: Invalid JSON in {disclosures_path}: {exc}", file=sys.stderr)
+        sys.exit(2)
     if isinstance(disclosures, dict) and "disclosures" in disclosures:
         disclosures = disclosures["disclosures"]
 
