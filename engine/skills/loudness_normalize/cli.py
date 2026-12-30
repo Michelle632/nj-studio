@@ -4,6 +4,7 @@ Loudness Normalize CLI - NJ Studio OS v13.3
 Two-pass EBU R128 normalization with multi-bus mixing.
 """
 import argparse
+import json
 import subprocess
 import sys
 from pathlib import Path
